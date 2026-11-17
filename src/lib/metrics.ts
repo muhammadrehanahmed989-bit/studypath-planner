@@ -4,7 +4,8 @@ import { ymd } from "./sample";
 
 export function minutesOf(i: Pick<PlanItem, "start" | "end">): number {
   if (!/^\d{2}:\d{2}$/.test(i.start) || !/^\d{2}:\d{2}$/.test(i.end)) return 0;
-  const [a, b] = i.start.split(":").map(Number), [c, d] = i.end.split(":").map(Number);
+  const [a = 0, b = 0] = i.start.split(":").map(Number), [c = 0, d = 0] = i.end.split(":").map(Number);
+  if (a > 23 || c > 23 || b > 59 || d > 59) return 0;
   return Math.max(0, c * 60 + d - (a * 60 + b));
 }
 export const studyMinutes = (items: PlanItem[]) => items.filter((i) => i.kind === "session" && i.done).reduce((s, i) => s + minutesOf(i), 0);

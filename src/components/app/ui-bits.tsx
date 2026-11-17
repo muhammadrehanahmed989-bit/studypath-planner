@@ -49,7 +49,7 @@ export function EmptyState({ icon: Icon, title, description, action }: { icon: L
     </div>
   );
 }
-export function Bar({ value, color }: { value: number; color?: string }) {
+export function Bar({ value, color }: { value: number; color?: string | undefined }) {
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
       <div className={cn("h-full rounded-full transition-all duration-500", !color && "bg-gradient-primary")} style={{ width: `${value}%`, background: color }} />

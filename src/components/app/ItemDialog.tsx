@@ -18,14 +18,14 @@ export function blankItem(kind: PlanItem["kind"], date = ymd(new Date())): Omit<
 
 export function ItemDialog({ open, onOpenChange, initial }: { open: boolean; onOpenChange: (o: boolean) => void; initial: (Omit<PlanItem, "id"> & { id?: string }) | null }) {
   const { data, saveItem } = useStore();
-  const [f, setF] = useState(initial ?? blankItem("session"));
-  const [err, setErr] = useState<Record<string, string>>({});
+  const [f, setF] = useState<Omit<PlanItem, "id"> & { id?: string }>(initial ?? blankItem("session"));
+  const [err, setErr] = useState<{ title?: string; date?: string; time?: string }>({});
   useEffect(() => { if (open && initial) { setF(initial); setErr({}); } }, [open, initial]);
   const set = <K extends keyof PlanItem>(k: K, v: PlanItem[K]) => setF((p) => ({ ...p, [k]: v }));
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const er: Record<string, string> = {};
+    const er: { title?: string; date?: string; time?: string } = {};
     if (!f.title.trim()) er.title = "Title is required.";
     if (!f.date) er.date = "Date is required.";
     if (f.kind === "session") {

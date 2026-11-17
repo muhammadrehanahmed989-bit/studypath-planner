@@ -10,7 +10,7 @@ export interface Subject {
 export interface PlanItem {
   id: string; kind: "session" | "task"; title: string; subjectId: string | null;
   date: string; start: string; end: string; dueDate: string; priority: Priority;
-  notes: string; done: boolean; completedAt?: string; sample?: boolean;
+  notes: string; done: boolean; completedAt?: string | undefined; sample?: boolean;
 }
 export interface Goal {
   id: string; title: string; targetDate: string; progress: number; notes: string; sample?: boolean;

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep learning data in the existing StoreProvider/localStorage model; all routes share it to preserve browser-only persistence.
+- Keep subject and goal editors in shared dialogs and reuse ItemDialog for tasks/sessions so CRUD stays consistent.
+- Keep the assistant's deterministic offline planner separate from provider stubs; never present local suggestions as live AI.

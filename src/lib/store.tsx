@@ -17,7 +17,7 @@ interface Store {
   saveGoal(g: Omit<Goal, "id"> & { id?: string }): void;
   deleteGoal(id: string): void;
   updateSettings(p: Partial<Settings>): void;
-  clearSample(): void; loadSample(): void; resetAll(): void;
+  clearSample(): void; loadSample(): void; resetAll(): void; importData(data: AppData): void;
 }
 const Ctx = createContext<Store | null>(null);
 
@@ -53,11 +53,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     saveItem: (item) => mut((d) => {
       const completedAt = item.done ? item.completedAt ?? ymd(new Date()) : undefined;
       if (item.id) return { ...d, items: d.items.map((i) => (i.id === item.id ? { ...(item as PlanItem), completedAt, sample: false } : i)) };
-      return { ...d, items: [...d.items, { ...item, completedAt, id: uid(), sample: false }] };
+      const added: PlanItem = { ...item, completedAt, id: uid(), sample: false };
+      return { ...d, items: [...d.items, added] };
     }),
     toggleItem: (id) => mut((d) => ({ ...d, items: d.items.map((i) => (i.id === id ? { ...i, done: !i.done, completedAt: !i.done ? ymd(new Date()) : undefined } : i)) })),
     deleteItem: (id) => mut((d) => ({ ...d, items: d.items.filter((i) => i.id !== id) })),
-    saveGoal: (g) => mut((d) => g.id ? { ...d, goals: d.goals.map((x) => (x.id === g.id ? { ...(g as Goal), sample: false } : x)) } : { ...d, goals: [...d.goals, { ...g, id: uid() }] }),
+    saveGoal: (g) => mut((d) => {
+      const goal: Goal = { ...g, id: g.id ?? uid(), sample: false };
+      return { ...d, goals: g.id ? d.goals.map((x) => x.id === g.id ? goal : x) : [...d.goals, goal] };
+    }),
     deleteGoal: (id) => mut((d) => ({ ...d, goals: d.goals.filter((g) => g.id !== id) })),
     updateSettings: (p) => mut((d) => ({ ...d, settings: { ...d.settings, ...p } })),
     clearSample: () => mut((d) => {
@@ -68,6 +72,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }),
     loadSample: () => mut((d) => { const s = makeSampleData(d.settings); return { ...d, subjects: [...d.subjects, ...s.subjects], items: [...d.items, ...s.items], goals: [...d.goals, ...s.goals] }; }),
     resetAll: () => setData(emptyData()),
+    importData: (imported) => setData(imported),
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [data, ready, storageError, mut]);
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;

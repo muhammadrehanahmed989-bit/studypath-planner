@@ -17,13 +17,13 @@ export const studyPlanInput = z.object({
 export type StudyPlanInput = z.infer<typeof studyPlanInput>;
 
 export const getAiStatus = createServerFn({ method: "GET" }).handler(async () => ({
-  configured: Boolean(process.env.STUDYPATH_AI_API_KEY),
+  configured: Boolean(process.env['STUDYPATH_AI_API_KEY']),
 }));
 
 export const requestStudyPlan = createServerFn({ method: "POST" })
   .inputValidator((i: unknown) => studyPlanInput.parse(i))
   .handler(async ({ data }) => {
-    if (!process.env.STUDYPATH_AI_API_KEY) {
+    if (!process.env['STUDYPATH_AI_API_KEY']) {
       return { ok: false as const, reason: "not_configured" as const, message: "No AI provider is configured on the server." };
     }
     // TODO(provider): send `data` to your AI provider here and return its plan text.

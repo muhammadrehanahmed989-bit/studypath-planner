@@ -1,5 +1,5 @@
 import { addDays, format } from "date-fns";
-import type { AppData, Settings } from "./types";
+import type { AppData, PlanItem, Settings } from "./types";
 
 export const uid = () => (typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : Math.random().toString(36).slice(2));
 export const ymd = (d: Date) => format(d, "yyyy-MM-dd");
@@ -11,11 +11,11 @@ export function makeSampleData(settings: Settings = defaultSettings): AppData {
   const d = (n: number) => ymd(addDays(t, n));
   const s1 = uid(), s2 = uid(), s3 = uid();
   const topic = (title: string, done: boolean) => ({ id: uid(), title, done });
-  const sess = (title: string, subjectId: string, day: number, start: string, end: string, done: boolean) => ({
+  const sess = (title: string, subjectId: string, day: number, start: string, end: string, done: boolean): PlanItem => ({
     id: uid(), kind: "session" as const, title, subjectId, date: d(day), start, end, dueDate: "", priority: "medium" as const,
     notes: "", done, completedAt: done ? d(day) : undefined, sample: true,
   });
-  const task = (title: string, subjectId: string, day: number, priority: "low" | "medium" | "high", done: boolean) => ({
+  const task = (title: string, subjectId: string, day: number, priority: "low" | "medium" | "high", done: boolean): PlanItem => ({
     id: uid(), kind: "task" as const, title, subjectId, date: d(day), start: "", end: "", dueDate: d(day), priority,
     notes: "", done, completedAt: done ? d(day) : undefined, sample: true,
   });
