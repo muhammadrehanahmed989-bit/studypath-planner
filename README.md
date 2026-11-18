@@ -52,6 +52,16 @@ No live AI provider is connected. The working Assistant uses `src/lib/offline-pl
 
 `bun run test` runs routing, learning calculation, storage, achievement, and offline scheduling tests. `bun run build` creates a production bundle for local development; Lovable automatically runs compilation and TypeScript checks during editing.
 
+### Latest verification — November 18, 2026
+
+- Full Vitest suite: **12 tests passed in 3 files**, including new shared-store persistence regressions.
+- Browser checks with real personal entries: subject/topic create/edit/complete/delete; session/task validation, create/edit/complete/delete; day/week/agenda and filters; calculated progress (90 minutes, 100% topics, 1 completed task); offline plan generation and insertion; goal create/edit/complete/delete and achievements; preferences, export/import/reset, invalid backup rejection, reset cancellation, and sample removal preserving personal entries.
+- All seven pages checked at **1280×1800**, **390×844**, and **320×740** with no horizontal page overflow. Mobile navigation and subject/session/goal dialogs were exercised. Fixed the planner date controls wrapping at 320px without changing the design.
+- No uncaught browser errors during either browser verification script. All seven content pages have their own title, description, Open Graph, and Twitter card metadata.
+- Automatic preview compilation reported **build OK** after the final source changes. A separate production build and standalone type-check result were **not independently verified**: this environment delegates those commands to the automatic harness, whose available log reports only `build OK`, not separate production/type outcomes.
+- Tests used an isolated browser context and did not modify the user's browser data. No publishing or GitHub connection/import was performed.
+- Existing limitations remain: browser-only storage (no accounts or cross-device sync), no live AI, and offline suggestions use fixed study times rather than resolving conflicts with existing sessions. Browser coverage used Chromium; other browser engines were not tested.
+
 ## Screenshots
 
 Placeholder: add desktop Dashboard, mobile Planner, and Subjects screenshots here when preparing a release.
